@@ -138,17 +138,7 @@ export class EmbeddedQueryBuilder<T extends typeof BaseModel> {
       return this.where(
         field,
         operatorOrValue as
-          | '='
-          | '!='
-          | '>'
-          | '>='
-          | '<'
-          | '<='
-          | 'like'
-          | 'in'
-          | 'not in'
-          | '=='
-          | '<>',
+          '=' | '!=' | '>' | '>=' | '<' | '<=' | 'like' | 'in' | 'not in' | '==' | '<>',
         value!
       )
     }
@@ -316,17 +306,7 @@ export class EmbeddedQueryBuilder<T extends typeof BaseModel> {
   andWhereNot<K extends keyof ModelInstance<T>>(
     field: K,
     operatorOrValue:
-      | '='
-      | '!='
-      | '>'
-      | '>='
-      | '<'
-      | '<='
-      | 'like'
-      | 'in'
-      | 'not in'
-      | any
-      | ModelInstance<T>[K],
+      '=' | '!=' | '>' | '>=' | '<' | '<=' | 'like' | 'in' | 'not in' | any | ModelInstance<T>[K],
     value?: ModelInstance<T>[K]
   ): this {
     return this.whereNot(field, operatorOrValue as any, value!)
@@ -344,17 +324,7 @@ export class EmbeddedQueryBuilder<T extends typeof BaseModel> {
   orWhereNot<K extends keyof ModelInstance<T>>(
     field: K,
     operatorOrValue:
-      | '='
-      | '!='
-      | '>'
-      | '>='
-      | '<'
-      | '<='
-      | 'like'
-      | 'in'
-      | 'not in'
-      | any
-      | ModelInstance<T>[K],
+      '=' | '!=' | '>' | '>=' | '<' | '<=' | 'like' | 'in' | 'not in' | any | ModelInstance<T>[K],
     value?: ModelInstance<T>[K]
   ): this {
     let operator = operatorOrValue

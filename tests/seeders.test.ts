@@ -393,7 +393,9 @@ test('SeederManager - should validate seeder file patterns', async () => {
   assert.equal(isSeederFile('user_seeder.test.ts'), false, 'Should reject test files')
   assert.equal(isSeederFile('user_seeder.spec.js'), false, 'Should reject spec files')
   assert.equal(isSeederFile('user_seeder.d.ts'), false, 'Should reject declaration files')
-  assert.equal(isSeederFile('index.ts'), false, 'Should reject index files')
+  // Main seeder files (index/main) are valid seeders and run first
+  assert.equal(isSeederFile('index.ts'), true, 'Should accept index.ts as a main seeder')
+  assert.equal(isSeederFile('main.ts'), true, 'Should accept main.ts as a main seeder')
   assert.equal(isSeederFile('readme.txt'), false, 'Should reject non-JS/TS files')
 })
 
@@ -476,7 +478,7 @@ test('SeederManager - should discover seeder files in directory', async () => {
     // Create files that should be ignored
     await writeFile(join(testDir, 'user_seeder.test.ts'), 'test file')
     await writeFile(join(testDir, 'readme.txt'), 'readme file')
-    await writeFile(join(testDir, 'index.ts'), 'index file')
+    await writeFile(join(testDir, 'types.d.ts'), 'declaration file')
 
     // Test file discovery
     const files = await seederManager.getSeederFiles()

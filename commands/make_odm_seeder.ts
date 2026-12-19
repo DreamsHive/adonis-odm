@@ -1,4 +1,5 @@
 import { BaseCommand, args, flags } from '@adonisjs/core/ace'
+import { posix } from 'node:path'
 import { stubsRoot } from '../stubs/main.js'
 import { CommandOptions } from '@adonisjs/core/types/ace'
 
@@ -67,14 +68,17 @@ export default class MakeOdmSeeder extends BaseCommand {
     try {
       // Generate the seeder file using the selected stub
       const codemods = await this.createCodemods()
-      await codemods.makeUsingStub(stubsRoot, stubPath, {
+      const output = await codemods.makeUsingStub(stubsRoot, stubPath, {
         flags: this.parsed.flags,
         entity: entity,
       })
 
       // Success message
       const seederName = this.app.generators.modelName(entity.name)
-      const outputPath = this.getOutputPath(entity)
+      // AdonisJS 7 no longer returns relativeFileName; destination works in v6 and v7
+      const outputPath = output?.destination
+        ? this.app.relativePath(output.destination)
+        : this.getOutputPath(entity)
 
       this.logger.success(`Created seeder ${this.colors.cyan(seederName)}`)
       this.logger.info(`File: ${this.colors.dim(outputPath)}`)
@@ -92,14 +96,9 @@ export default class MakeOdmSeeder extends BaseCommand {
    * Get the expected output path for the seeder file
    */
   private getOutputPath(entity: any): string {
-    const fileName = this.app.generators.modelFileName(entity.name)
-    const basePath = 'database/seeders'
-
-    if (entity.path) {
-      return `${basePath}/${entity.path}/${fileName}.ts`
-    }
-
-    return `${basePath}/${fileName}.ts`
+    // modelFileName() already includes the ".ts" extension
+    const fileName = this.app.generators.modelFileName(entity.name).replace(/\.ts$/, '')
+    return posix.join('database/seeders', entity.path || '', `${fileName}.ts`)
   }
 
   /**
