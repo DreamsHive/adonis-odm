@@ -14,10 +14,10 @@ import { BaseSeeder } from 'adonis-odm/seeders'
  * You can specify environment restrictions by setting the static environment property.
  * 
  * @example
- * ```typescript
+ * \`\`\`typescript
  * // Only run in development and testing environments
  * static environment = ['development', 'testing']
- * ```
+ * \`\`\`
  */
 export default class {{ seederName }} extends BaseSeeder {
   /**

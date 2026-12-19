@@ -47,8 +47,7 @@ interface EmbeddedCRUDMethods<T extends typeof BaseModel> {
  * - No 'as any' casts required
  */
 export type EmbeddedSingle<T extends typeof BaseModel> =
-  | (ModelInstance<T> & EmbeddedCRUDMethods<T>)
-  | null
+  (ModelInstance<T> & EmbeddedCRUDMethods<T>) | null
 
 /**
  * Enhanced array methods for embedded document collections
@@ -200,22 +199,24 @@ export type EmbeddedManyCreation<T extends typeof BaseModel> = EmbeddedCreationD
  * - Relationship properties
  */
 export type EmbeddedCreationAttributes<T extends typeof BaseModel> = {
-  [K in keyof InstanceType<T> as K extends keyof BaseModel
-    ? never
-    : // Exclude primary key and timestamps
-      K extends '_id' | 'createdAt' | 'updatedAt'
+  [
+    K in keyof InstanceType<T> as K extends keyof BaseModel
       ? never
-      : // Exclude internal properties starting with $
-        K extends `$${string}`
+      : // Exclude primary key and timestamps
+        K extends '_id' | 'createdAt' | 'updatedAt'
         ? never
-        : // Exclude methods and functions
-          InstanceType<T>[K] extends (...args: any[]) => any
+        : // Exclude internal properties starting with $
+          K extends `$${string}`
           ? never
-          : // Exclude relationship properties (they have load methods)
-            InstanceType<T>[K] extends { load: (...args: any[]) => any }
+          : // Exclude methods and functions
+            InstanceType<T>[K] extends (...args: any[]) => any
             ? never
-            : // Include all other properties
-              K]?: InstanceType<T>[K] // Exclude BaseModel internal properties
+            : // Exclude relationship properties (they have load methods)
+              InstanceType<T>[K] extends { load: (...args: any[]) => any }
+              ? never
+              : // Include all other properties
+                K
+  ]?: InstanceType<T>[K] // Exclude BaseModel internal properties
 }
 
 /**
@@ -226,15 +227,17 @@ export type EmbeddedCreationAttributes<T extends typeof BaseModel> = {
  * For regular properties, it includes them as-is
  */
 export type CreateAttributes<T extends BaseModel> = {
-  [K in keyof T as T[K] extends (...args: any[]) => any
-    ? never
-    : K extends keyof BaseModel
+  [
+    K in keyof T as T[K] extends (...args: any[]) => any
       ? never
-      : K extends '_id'
+      : K extends keyof BaseModel
         ? never
-        : T[K] extends { load: (...args: any[]) => any }
+        : K extends '_id'
           ? never
-          : K]?: T[K] extends EmbeddedSingle<infer R> | undefined
+          : T[K] extends { load: (...args: any[]) => any }
+            ? never
+            : K
+  ]?: T[K] extends EmbeddedSingle<infer R> | undefined
     ? EmbeddedCreationAttributes<R> | null
     : T[K] extends EmbeddedMany<infer R> | undefined
       ? EmbeddedCreationAttributes<R>[]

@@ -47,7 +47,7 @@ const createMockConfig = (overrides: Partial<OdmConfig> = {}): OdmConfig => {
       },
     },
     seeders: {
-      paths: ['./tests/temp/seeders'],
+      paths: ['./tests/temp/seeder-manager/seeders'],
       defaultConnection: 'mongodb',
     },
     ...overrides,
@@ -76,7 +76,8 @@ class FailingSeeder extends BaseSeeder {
 }
 
 // Test directory setup
-const testDir = './tests/temp'
+// Own folder: other spec files use ./tests/temp in parallel
+const testDir = './tests/temp/seeder-manager'
 const seedersDir = join(testDir, 'seeders')
 
 test('SeederManager - Initialization', async (t) => {
@@ -86,7 +87,7 @@ test('SeederManager - Initialization', async (t) => {
     const manager = new SeederManager(config, client)
 
     assert.ok(manager, 'SeederManager should be created')
-    assert.deepEqual(manager.getConfig().paths, ['./tests/temp/seeders'])
+    assert.deepEqual(manager.getConfig().paths, ['./tests/temp/seeder-manager/seeders'])
     assert.strictEqual(manager.getConfig().defaultConnection, 'mongodb')
   })
 
@@ -118,7 +119,7 @@ test('SeederManager - File Discovery', async (t) => {
     await writeFile(
       join(seedersDir, 'user_seeder.ts'),
       `
-      import { BaseSeeder } from '../../../src/seeders/base_seeder.js'
+      import { BaseSeeder } from '../../../../src/seeders/base_seeder.js'
       export default class UserSeeder extends BaseSeeder {
         async run() {}
       }
@@ -128,7 +129,7 @@ test('SeederManager - File Discovery', async (t) => {
     await writeFile(
       join(seedersDir, 'post_seeder.ts'),
       `
-      import { BaseSeeder } from '../../../src/seeders/base_seeder.js'
+      import { BaseSeeder } from '../../../../src/seeders/base_seeder.js'
       export default class PostSeeder extends BaseSeeder {
         async run() {}
       }
@@ -156,7 +157,7 @@ test('SeederManager - File Discovery', async (t) => {
     await writeFile(
       join(seedersDir, 'index.ts'),
       `
-      import { BaseSeeder } from '../../../src/seeders/base_seeder.js'
+      import { BaseSeeder } from '../../../../src/seeders/base_seeder.js'
       export default class IndexSeeder extends BaseSeeder {
         async run() {}
       }
@@ -165,7 +166,7 @@ test('SeederManager - File Discovery', async (t) => {
     await writeFile(
       join(seedersDir, 'main.ts'),
       `
-      import { BaseSeeder } from '../../../src/seeders/base_seeder.js'
+      import { BaseSeeder } from '../../../../src/seeders/base_seeder.js'
       export default class MainSeeder extends BaseSeeder {
         async run() {}
       }
@@ -196,7 +197,7 @@ test('SeederManager - File Discovery', async (t) => {
     await writeFile(
       join(subDir, 'admin_seeder.ts'),
       `
-      import { BaseSeeder } from '../../../../src/seeders/base_seeder.js'
+      import { BaseSeeder } from '../../../../../src/seeders/base_seeder.js'
       export default class AdminSeeder extends BaseSeeder {
         async run() {}
       }

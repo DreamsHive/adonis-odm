@@ -30,14 +30,14 @@ export default class {{ seederName }} extends BaseSeeder {
    */
   async run(): Promise<void> {
     try {
-      console.log(`🌱 Starting {{ seederName }}...`)
+      console.log(\`🌱 Starting {{ seederName }}...\`)
 
       // Check if data already exists to avoid duplicates
       const collection = this.getCollection('{{ entity.name.toLowerCase() }}s')
       const existingCount = await collection.countDocuments()
 
       if (existingCount > 0) {
-        console.log(`⏭️  {{ seederName }} skipped: ${existingCount} records already exist`)
+        console.log(\`⏭️  {{ seederName }} skipped: \${existingCount} records already exist\`)
         return
       }
 
@@ -54,13 +54,13 @@ export default class {{ seederName }} extends BaseSeeder {
         await collection.insertMany(batch)
         totalInserted += batch.length
         
-        console.log(`📦 Batch ${index + 1}/${batches.length} completed (${totalInserted}/${seedData.length} records)`)
+        console.log(\`📦 Batch \${index + 1}/\${batches.length} completed (\${totalInserted}/\${seedData.length} records)\`)
       }
 
-      console.log(`✅ {{ seederName }} completed: ${totalInserted} records inserted`)
+      console.log(\`✅ {{ seederName }} completed: \${totalInserted} records inserted\`)
 
     } catch (error) {
-      console.error(`❌ {{ seederName }} failed:`, error)
+      console.error(\`❌ {{ seederName }} failed:\`, error)
       throw error
     }
   }
@@ -93,8 +93,8 @@ export default class {{ seederName }} extends BaseSeeder {
       for (let i = 3; i <= 50; i++) {
         baseData.push({
           _id: new ObjectId(),
-          name: `Sample {{ entity.name }} ${i}`,
-          email: `sample${i}@example.com`,
+          name: \`Sample {{ entity.name }} \${i}\`,
+          email: \`sample\${i}@example.com\`,
           status: i % 5 === 0 ? 'inactive' : 'active',
           createdAt: new Date(),
           updatedAt: new Date(),
@@ -119,7 +119,7 @@ export default class {{ seederName }} extends BaseSeeder {
   /**
    * Example: Seeding with relationships
    */
-  private async seedWithRelationships() {
+  protected async seedWithRelationships() {
     // Example of seeding related data
     const usersCollection = this.getCollection('users')
     const postsCollection = this.getCollection('posts')
@@ -150,8 +150,8 @@ export default class {{ seederName }} extends BaseSeeder {
   /**
    * Example: Using transactions for data consistency
    */
-  private async seedWithTransaction() {
-    const session = this.client.startSession()
+  protected async seedWithTransaction() {
+    const session = this.client.connection(this.connection).startSession()
 
     try {
       await session.withTransaction(async () => {

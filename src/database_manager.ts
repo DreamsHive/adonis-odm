@@ -216,8 +216,7 @@ export class MongoDatabaseManager implements DatabaseManager {
    */
   public async transaction<TResult = any>(
     callbackOrOptions?:
-      | ((trx: MongoTransactionClient) => Promise<TResult>)
-      | MongoTransactionOptions,
+      ((trx: MongoTransactionClient) => Promise<TResult>) | MongoTransactionOptions,
     options?: MongoTransactionOptions
   ): Promise<TResult | MongoTransactionClient> {
     try {

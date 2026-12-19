@@ -26,7 +26,8 @@ const createMockDatabaseManager = (): MongoDatabaseManager => {
     }),
     connect: async () => {},
     close: async () => {},
-    connection: () => ({}) as any,
+    // SeederManager pings the connection before running a seeder
+    connection: () => ({ db: () => ({ admin: () => ({ ping: async () => ({ ok: 1 }) }) }) }) as any,
     hasConnection: () => true,
     getConnectionNames: () => ['mongodb'],
     getConnectionConfig: () => ({}) as any,
