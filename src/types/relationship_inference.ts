@@ -34,11 +34,7 @@ export type EmbeddedKeys<T extends BaseModel> = {
  */
 export type AllRelationshipKeys<T extends BaseModel> = {
   [K in keyof T]: T[K] extends
-    | HasOne<any>
-    | HasMany<any>
-    | BelongsTo<any>
-    | EmbeddedSingle<any>
-    | EmbeddedMany<any>
+    HasOne<any> | HasMany<any> | BelongsTo<any> | EmbeddedSingle<any> | EmbeddedMany<any>
     ? K
     : never
 }[keyof T]

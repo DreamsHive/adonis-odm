@@ -124,13 +124,15 @@
     "deps:update:major": "npx npm-check-updates -u"
   },
   "devDependencies": {
-    "@adonisjs/assembler": "^7.8.2",
+    "@adonisjs/assembler": "^8.6.2",
+    "@adonisjs/core": "^7.7.2",
     "@adonisjs/eslint-config": "^2.0.0",
     "@adonisjs/prettier-config": "^1.4.4",
     "@adonisjs/tsconfig": "^1.4.0",
     "@swc/core": "1.11.24",
     "@types/luxon": "^3.6.2",
     "@types/node": "^22.15.18",
+    "@vinejs/vine": "^4.4.0",
     "audit-ci": "^7.1.0",
     "c8": "^10.1.2",
     "copyfiles": "^2.4.1",
@@ -144,12 +146,13 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@adonisjs/core": "^6.18.0",
     "@poppinss/prompts": "^3.1.4",
-    "@vinejs/vine": "^3.0.1",
     "luxon": "^3.6.1",
     "mongodb": "^6.16.0",
     "reflect-metadata": "^0.2.2"
+  },
+  "peerDependencies": {
+    "@adonisjs/core": "^6.18.0 || ^7.0.0"
   },
   "engines": {
     "node": ">=18.0.0",

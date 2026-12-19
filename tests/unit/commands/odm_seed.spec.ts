@@ -25,18 +25,37 @@ class MockSeederManager {
   async getSeederFiles(): Promise<string[]> {
     return this.mockSeederFiles
   }
+
+  getConfig() {
+    return { paths: ['./database/seeders'], defaultConnection: 'mongodb' }
+  }
+
+  getAvailableConnections(): string[] {
+    return ['mongodb', 'tenant-1']
+  }
+
+  isValidConnection(connectionName: string): boolean {
+    return this.getAvailableConnections().includes(connectionName)
+  }
 }
 
 // Mock Application
 class MockApplication {
-  private container = new Map()
+  private bindings = new Map()
+
+  /**
+   * The command resolves services via `this.app.container.make()`
+   */
+  container = {
+    make: <T>(key: string): Promise<T> => this.make<T>(key),
+  }
 
   constructor() {
-    this.container.set('odm.seeder', new MockSeederManager())
+    this.bindings.set('odm.seeder', new MockSeederManager())
   }
 
   async make<T>(key: string): Promise<T> {
-    return this.container.get(key) as T
+    return this.bindings.get(key) as T
   }
 }
 
@@ -146,6 +165,14 @@ const createMockCommand = (): {
 
   Object.defineProperty(command, 'prompt', {
     value: prompt,
+    writable: true,
+    configurable: true,
+  })
+
+  // Plain-text colors so log assertions can match on message text
+  const plain = (text: string) => text
+  Object.defineProperty(command, 'colors', {
+    value: { cyan: plain, dim: plain, green: plain, red: plain, yellow: plain, gray: plain },
     writable: true,
     configurable: true,
   })

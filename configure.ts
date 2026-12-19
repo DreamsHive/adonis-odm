@@ -5,13 +5,12 @@
  * node ace configure adonis-odm
  */
 
-import { getDirname } from '@adonisjs/core/helpers'
 import type Configure from '@adonisjs/core/commands/configure'
 import { readFileSync, existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-// Get the stubs directory path
-const stubsRoot = getDirname(import.meta.url) + '/stubs'
+const stubsRoot = dirname(fileURLToPath(import.meta.url)) + '/stubs'
 
 /**
  * Read existing environment variables from .env file
